@@ -2,7 +2,7 @@
 
 // clang-format off
 BEGIN_EVENT_TABLE(DrawPane, wxPanel)
-
+	EVT_PAINT(DrawPane::OnPaint)
 END_EVENT_TABLE()
 
 

@@ -455,8 +455,17 @@ void DrawPane::render()
         cv::cvtColor(dis_, dis_, cv::COLOR_GRAY2BGR);
     }
 
+    Refresh(false);
+    Update();
+}
+
+// Drawing outside of a paint event is not supported on every platform (e.g. macOS, Wayland)
+void DrawPane::OnPaint(wxPaintEvent &event)
+{
+    wxPaintDC dc(this);
+    if (dis_.empty()) return;
+
     wxBitmap bmp(wxImage(dis_.cols, dis_.rows, dis_.data, true));
-    wxClientDC dc(this);
     dc.DrawBitmap(bmp, 0, 0);
 }
 

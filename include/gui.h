@@ -29,6 +29,8 @@ public:
     DECLARE_EVENT_TABLE()
 
 private:
+    void OnPaint(wxPaintEvent &event);
+
     std::string mode_;
     CLD cld_;
     cv::Mat dis_;
