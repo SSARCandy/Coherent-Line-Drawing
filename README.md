@@ -31,15 +31,31 @@ alt="Coherent Line Drawing" width="800" border="10" /></a>
 
 - C++ 17
 - CMake
-- OpenCV 4
+- OpenCV 4 or later
 - WxWidget 3 (not required for cmd application)
 - Boost (not required for gui application)
 
 _If you prefer C++ 11 version, there is a branch called [cpp11](https://github.com/SSARCandy/Coherent-Line-Drawing/tree/cpp11), the function is equivalent._  
 
-It should work fine in Windows/Linux/MacOS.  
-I provided some scripts that can use in Linux:
+It should work fine in Windows/Linux/MacOS. Install the dependencies:
 
+```sh
+# macOS (Intel / Apple Silicon)
+$ brew install cmake opencv wxwidgets boost
+# Ubuntu 24.04
+$ sudo apt-get install g++ cmake libopencv-dev libwxgtk3.2-dev libboost-all-dev
+# Windows (add -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake to the first cmake command below)
+$ vcpkg install opencv4 wxwidgets boost-program-options
+```
+
+Then build with CMake. If wxWidgets or Boost is missing, the GUI or the command line application is skipped:
+
+```sh
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+$ cmake --build build --config Release
+```
+
+I also provided some scripts that can use in Linux/MacOS:
 
 ```sh
 # Usage: build.sh [options]
@@ -72,6 +88,15 @@ I provide another command line application that can directly use without graphic
 #   --sigma_m arg (=3)       Degree of coherence
 #   --rho arg (=0.997)       Noise
 #   --tau arg (=0.8)         Thresholding
+```
+
+### Docker (Command Line Version)
+
+No dependencies needed except Docker. The current directory is mounted to `/data`, so use paths relative to it:
+
+```sh
+$ docker build -t coherent-line-drawing .
+$ docker run --rm -v "${PWD}:/data" coherent-line-drawing -s data/fingerprint.jpg -o output.png
 ```
 
 ### Pre-Build GUI Version
